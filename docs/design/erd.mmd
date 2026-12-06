@@ -1,0 +1,51 @@
+erDiagram
+    COW ||--o{ LACTATION : has
+    COW ||--o{ DAILY_YIELD : produces
+    COW ||--o{ DISEASE_EVENT : suffers
+    THI_DAILY ||--o{ DAILY_YIELD : "recorded on"
+    FEED_GROUP ||--o{ RATION : defines
+
+    COW {
+        id cow_id PK
+    }
+    LACTATION {
+        id lactation_id PK
+        id cow_id FK
+        date begin_date
+        value parity
+    }
+    DAILY_YIELD {
+        id cow_id PK, FK
+        date yield_date PK, FK
+        value milk_yield
+    }
+    DISEASE_EVENT {
+        id cow_id PK, FK
+        date event_date PK
+    }
+    THI_DAILY {
+        date thi_date PK
+        value thi_value
+    }
+    FEED_GROUP {
+        id group_id PK
+        text group_name
+    }
+    RATION {
+        text ration_id PK
+        id group_id FK
+        date start_date
+        date end_date
+        value protein
+        value nel_mcal
+        value forage
+        value ndf
+        value forage_ndf
+        value adf
+        value fat
+        value uip
+        value nsc
+        value starch
+        value sugar
+        value soluble_fiber
+    }
