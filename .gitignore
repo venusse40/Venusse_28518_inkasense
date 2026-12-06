@@ -1,0 +1,7 @@
+data/raw/yield/*
+!data/raw/yield/1.csv
+profile_output.txt
+quality_output.txt
+quality2_output.txt
+verify_output.txt
+peek_output.txt
