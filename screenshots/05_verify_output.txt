@@ -1,0 +1,40 @@
+
+Session altered.
+
+
+RUN_TIME                                                                                                                                                                                                
+-------------------                                                                                                                                                                                     
+2026-12-11 14:08:28                                                                                                                                                                                     
+
+
+NAME                             OPEN_MODE                                                                                                                                                              
+-------------------------------- ----------                                                                                                                                                             
+PDB$SEED                         READ ONLY                                                                                                                                                              
+ORCLPDB                          READ WRITE                                                                                                                                                             
+D_28518_VENUSSE_INKASENSE_DB     READ WRITE                                                                                                                                                             
+
+
+LOG_MODE                                                                                                                                                                                                
+------------                                                                                                                                                                                            
+ARCHIVELOG                                                                                                                                                                                              
+
+
+Session altered.
+
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+D_28518_VENUSSE_INKASENSE_DB                                                                                                                                                                            
+
+
+USERNAME        DEFAULT_TABLESPACE   TEMPORARY_TABLESPACE                                                                                                                                               
+--------------- -------------------- --------------------                                                                                                                                               
+VENUSSE_ADMIN   INKASENSE_DATA       INKASENSE_TEMP                                                                                                                                                     
+
+
+TABLESPACE_NAME       SIZE_MB AUT     MAX_MB                                                                                                                                                            
+------------------ ---------- --- ----------                                                                                                                                                            
+INKASENSE_DATA            100 YES       1024                                                                                                                                                            
+INKASENSE_IDX              50 YES        500                                                                                                                                                            
+INKASENSE_TEMP             50 YES        500                                                                                                                                                            
+
