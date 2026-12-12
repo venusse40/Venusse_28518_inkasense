@@ -1,0 +1,12 @@
+OPTIONS (SKIP=1, DIRECT=TRUE)
+LOAD DATA
+INFILE 'data/staging/disease.csv'
+TRUNCATE
+INTO TABLE stg_disease
+FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' TRAILING NULLCOLS
+(
+  uid_txt CHAR(100),
+  day_txt CHAR(100),
+  begin_txt CHAR(100),
+  end_txt CHAR(100)
+)

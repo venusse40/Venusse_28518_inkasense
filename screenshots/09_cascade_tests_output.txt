@@ -1,0 +1,131 @@
+SQL> SELECT sys_context('USERENV','CON_NAME') AS pdb, TO_CHAR(SYSDATE,'YYYY-MM-DD HH24:MI:SS') AS run_time FROM dual;
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_TIME                                                                                                                                                                                                
+-------------------                                                                                                                                                                                     
+D_28518_VENUSSE_INKASENSE_DB                                                                                                                                                                            
+2026-12-11 19:06:29                                                                                                                                                                                     
+                                                                                                                                                                                                        
+
+1 row selected.
+
+SQL> VARIABLE gid NUMBER
+SQL> 
+SQL> PROMPT === A. ON DELETE CASCADE: deleting a cow deletes its lactations and disease events ===
+=== A. ON DELETE CASCADE: deleting a cow deletes its lactations and disease events ===
+SQL> INSERT INTO cow (cow_id) VALUES (999999001);
+
+1 row created.
+
+SQL> INSERT INTO lactation (cow_id, begin_date, parity) VALUES (999999001, DATE '2020-01-01', 1);
+
+1 row created.
+
+SQL> INSERT INTO disease_event (cow_id, event_date) VALUES (999999001, DATE '2020-02-01');
+
+1 row created.
+
+SQL> SELECT (SELECT COUNT(*) FROM lactation WHERE cow_id = 999999001) AS lactations_before,
+  2  	    (SELECT COUNT(*) FROM disease_event WHERE cow_id = 999999001) AS diseases_before FROM dual;
+
+LACTATIONS_BEFORE DISEASES_BEFORE                                                                                                                                                                       
+----------------- ---------------                                                                                                                                                                       
+                1               1                                                                                                                                                                       
+
+1 row selected.
+
+SQL> DELETE FROM cow WHERE cow_id = 999999001;
+
+1 row deleted.
+
+SQL> SELECT (SELECT COUNT(*) FROM lactation WHERE cow_id = 999999001) AS lactations_after,
+  2  	    (SELECT COUNT(*) FROM disease_event WHERE cow_id = 999999001) AS diseases_after FROM dual;
+
+LACTATIONS_AFTER DISEASES_AFTER                                                                                                                                                                         
+---------------- --------------                                                                                                                                                                         
+               0              0                                                                                                                                                                         
+
+1 row selected.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> 
+SQL> PROMPT === B. ON DELETE SET NULL: deleting a feed group keeps its rations, group_id becomes NULL ===
+=== B. ON DELETE SET NULL: deleting a feed group keeps its rations, group_id becomes NULL ===
+SQL> INSERT INTO feed_group (group_name) VALUES ('Test group') RETURNING group_id INTO :gid;
+
+1 row created.
+
+SQL> INSERT INTO ration (ration_id, group_id, start_date, end_date, protein, nel_mcal, forage, ndf,
+  2  			 forage_ndf, adf, fat, uip, nsc, starch, sugar, soluble_fiber)
+  3  SELECT 'zz1', :gid, start_date, end_date, protein, nel_mcal, forage, ndf,
+  4  	    forage_ndf, adf, fat, uip, nsc, starch, sugar, soluble_fiber
+  5  FROM ration WHERE ration_id = 'a1';
+
+1 row created.
+
+SQL> SELECT ration_id, group_id FROM ration WHERE ration_id = 'zz1';
+
+RATION_ID    GROUP_ID                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+zz1                 6                                                                                                                                                                                   
+
+1 row selected.
+
+SQL> DELETE FROM feed_group WHERE group_id = :gid;
+
+1 row deleted.
+
+SQL> SELECT ration_id, group_id FROM ration WHERE ration_id = 'zz1';
+
+RATION_ID    GROUP_ID                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+zz1                                                                                                                                                                                                     
+
+1 row selected.
+
+SQL> DELETE FROM ration WHERE ration_id = 'zz1';
+
+1 row deleted.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> 
+SQL> PROMPT === C. NO ACTION: a cow with milk records cannot be deleted (expect ORA-02292, fk_daily_yield_cow) ===
+=== C. NO ACTION: a cow with milk records cannot be deleted (expect ORA-02292, fk_daily_yield_cow) ===
+SQL> DELETE FROM cow WHERE cow_id = (SELECT MIN(cow_id) FROM daily_yield);
+DELETE FROM cow WHERE cow_id = (SELECT MIN(cow_id) FROM daily_yield)
+*
+ERROR at line 1:
+ORA-02292: integrity constraint (VENUSSE_ADMIN.FK_DAILY_YIELD_COW) violated - child record found 
+
+
+SQL> 
+SQL> PROMPT === C2. NO ACTION: a THI day with milk records cannot be deleted (expect ORA-02292, fk_daily_yield_thi_daily) ===
+=== C2. NO ACTION: a THI day with milk records cannot be deleted (expect ORA-02292, fk_daily_yield_thi_daily) ===
+SQL> DELETE FROM thi_daily WHERE thi_date = DATE '2018-03-15';
+DELETE FROM thi_daily WHERE thi_date = DATE '2018-03-15'
+*
+ERROR at line 1:
+ORA-02292: integrity constraint (VENUSSE_ADMIN.FK_DAILY_YIELD_THI_DAILY) violated - child record found 
+
+
+SQL> 
+SQL> SELECT COUNT(*) AS cows_still_there FROM cow;
+
+COWS_STILL_THERE                                                                                                                                                                                        
+----------------                                                                                                                                                                                        
+           15738                                                                                                                                                                                        
+
+1 row selected.
+
+SQL> ROLLBACK;
+
+Rollback complete.
+
+SQL> SPOOL OFF

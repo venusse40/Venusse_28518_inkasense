@@ -1,0 +1,151 @@
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_TIME                                                                                                                                                                                                
+-------------------                                                                                                                                                                                     
+D_28518_VENUSSE_INKASENSE_DB                                                                                                                                                                            
+2026-12-11 19:07:20                                                                                                                                                                                     
+                                                                                                                                                                                                        
+
+1 row selected.
+
+=== JOIN: milk yield next to that day's THI ===
+
+    COW_ID YIELD_DAT MILK_YIELD  THI_VALUE                                                                                                                                                              
+---------- --------- ---------- ----------                                                                                                                                                              
+      7200 15-MAR-18       19.6  49.836724                                                                                                                                                              
+      7862 15-MAR-18       31.3  49.836724                                                                                                                                                              
+      7112 15-MAR-18       11.1  49.836724                                                                                                                                                              
+      9480 15-MAR-18       15.5  49.836724                                                                                                                                                              
+      4305 15-MAR-18       19.1  49.836724                                                                                                                                                              
+     10601 15-MAR-18       13.3  49.836724                                                                                                                                                              
+      9211 15-MAR-18         10  49.836724                                                                                                                                                              
+     11029 15-MAR-18       25.9  49.836724                                                                                                                                                              
+      7726 15-MAR-18        7.6  49.836724                                                                                                                                                              
+      1029 15-MAR-18       16.2  49.836724                                                                                                                                                              
+
+10 rows selected.
+
+=== GROUP BY: average protein per feed group (join ration + feed_group) ===
+
+GROUP_NAME                                                      RATIONS AVG_PROTEIN                                                                                                                     
+------------------------------------------------------------ ---------- -----------                                                                                                                     
+Early lactation                                                      39       18.03                                                                                                                     
+Peak lactation                                                       74       16.82                                                                                                                     
+Mid-late lactation with high yield                                   29       16.06                                                                                                                     
+Mid-late lactation with low yield                                    20       15.28                                                                                                                     
+
+4 rows selected.
+
+=== GROUP BY: lactations per parity ===
+
+    PARITY LACTATIONS                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+         1      13457                                                                                                                                                                                   
+         2       9230                                                                                                                                                                                   
+         3       5926                                                                                                                                                                                   
+         4       4127                                                                                                                                                                                   
+         5       2452                                                                                                                                                                                   
+         6        926                                                                                                                                                                                   
+         7        365                                                                                                                                                                                   
+         8        104                                                                                                                                                                                   
+         9         25                                                                                                                                                                                   
+        11          4                                                                                                                                                                                   
+
+10 rows selected.
+
+=== SUBQUERY: cows whose average yield beats the herd average (top 10) ===
+
+    COW_ID  AVG_YIELD                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+      7261       63.2                                                                                                                                                                                   
+      1010       62.8                                                                                                                                                                                   
+       469       62.8                                                                                                                                                                                   
+      4202       61.4                                                                                                                                                                                   
+      1303       60.5                                                                                                                                                                                   
+      4160       60.1                                                                                                                                                                                   
+      1333       59.6                                                                                                                                                                                   
+      1805       59.1                                                                                                                                                                                   
+      7328         59                                                                                                                                                                                   
+      4625       58.8                                                                                                                                                                                   
+
+10 rows selected.
+
+=== CORRELATED SUBQUERY: disease events that fall outside any lactation of that cow ===
+
+EVENTS_OUTSIDE_LACTATION                                                                                                                                                                                
+------------------------                                                                                                                                                                                
+                    2895                                                                                                                                                                                
+
+1 row selected.
+
+=== VIEWS ===
+
+    COW_ID YIELD_DAT MILK_YIELD  THI_VALUE HEAT_STATUS                                                                                                                                                  
+---------- --------- ---------- ---------- -----------                                                                                                                                                  
+      7200 15-MAR-18       19.6  49.836724 COMFORTABLE                                                                                                                                                  
+      7862 15-MAR-18       31.3  49.836724 COMFORTABLE                                                                                                                                                  
+      7112 15-MAR-18       11.1  49.836724 COMFORTABLE                                                                                                                                                  
+      9480 15-MAR-18       15.5  49.836724 COMFORTABLE                                                                                                                                                  
+      4305 15-MAR-18       19.1  49.836724 COMFORTABLE                                                                                                                                                  
+     10601 15-MAR-18       13.3  49.836724 COMFORTABLE                                                                                                                                                  
+      9211 15-MAR-18         10  49.836724 COMFORTABLE                                                                                                                                                  
+     11029 15-MAR-18       25.9  49.836724 COMFORTABLE                                                                                                                                                  
+      7726 15-MAR-18        7.6  49.836724 COMFORTABLE                                                                                                                                                  
+      1029 15-MAR-18       16.2  49.836724 COMFORTABLE                                                                                                                                                  
+
+10 rows selected.
+
+
+MONTH_STA COWS_MILKED  AVG_YIELD TOTAL_YIELD    AVG_THI                                                                                                                                                 
+--------- ----------- ---------- ----------- ----------                                                                                                                                                 
+01-JAN-18        3732      37.08   1088965.3      26.96                                                                                                                                                 
+01-FEB-18        4047      36.13   3856274.8      38.97                                                                                                                                                 
+01-MAR-18        4364      36.26   4614360.3      53.73                                                                                                                                                 
+01-APR-18        4683      34.42   4517374.6      58.29                                                                                                                                                 
+01-MAY-18        5061      33.51   4818137.4      64.07                                                                                                                                                 
+01-JUN-18        5147      34.02   4798069.9      69.97                                                                                                                                                 
+01-JUL-18        4805      34.65   4653008.9      72.83                                                                                                                                                 
+01-AUG-18        4110      35.08   3437075.2      72.06                                                                                                                                                 
+
+8 rows selected.
+
+
+    COW_ID LACTATIONS MAX_PARITY DISEASE_EVENTS                                                                                                                                                         
+---------- ---------- ---------- --------------                                                                                                                                                         
+      7067          5          7             32                                                                                                                                                         
+      6955          3          5             28                                                                                                                                                         
+      9230          5          6             26                                                                                                                                                         
+     11270          4          4             23                                                                                                                                                         
+      4118          4          7             23                                                                                                                                                         
+     12305          5          5             22                                                                                                                                                         
+      4419          3          6             21                                                                                                                                                         
+      7300          5          7             21                                                                                                                                                         
+      9317          5          6             20                                                                                                                                                         
+     10254          4          4             20                                                                                                                                                         
+
+10 rows selected.
+
+
+RATION_ID  GROUP_NAME                                                   START_DAT END_DATE     PROTEIN   NEL_MCAL                                                                                       
+---------- ------------------------------------------------------------ --------- --------- ---------- ----------                                                                                       
+a1         Early lactation                                              28-JUN-17 04-AUG-17       18.2       1.84                                                                                       
+a2         Early lactation                                              05-AUG-17 01-OCT-17       18.2       1.84                                                                                       
+a3         Early lactation                                              02-OCT-17 07-OCT-17       18.2       1.84                                                                                       
+a4         Early lactation                                              08-OCT-17 20-OCT-17       18.2       1.84                                                                                       
+a5         Early lactation                                              21-OCT-17 03-NOV-17       18.2       1.83                                                                                       
+a6         Early lactation                                              04-NOV-17 20-NOV-17       18.2       1.83                                                                                       
+a7         Early lactation                                              21-NOV-17 04-DEC-17       18.2       1.83                                                                                       
+a8         Early lactation                                              05-DEC-17 10-JAN-18         18       1.81                                                                                       
+a9         Early lactation                                              11-JAN-18 21-FEB-18         18       1.81                                                                                       
+a10        Early lactation                                              22-FEB-18 12-MAY-18       17.8        1.8                                                                                       
+
+10 rows selected.
+
+=== READ-ONLY VIEW rejects changes (expect ORA-42399) ===
+UPDATE vw_ration_details SET protein = 99 WHERE ration_id = 'a1'
+                             *
+ERROR at line 1:
+ORA-42399: cannot perform a DML operation on a read-only view 
+
+

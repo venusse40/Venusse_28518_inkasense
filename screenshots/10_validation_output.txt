@@ -1,0 +1,52 @@
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_TIME                                                                                                                                                                                                
+-------------------                                                                                                                                                                                     
+D_28518_VENUSSE_INKASENSE_DB                                                                                                                                                                            
+2026-12-12 00:52:10                                                                                                                                                                                     
+                                                                                                                                                                                                        
+
+1 row selected.
+
+=== 1. Row counts: staging vs tables ===
+
+TBL                STAGING TABLE_ROWS                                                                                                                                                                   
+--------------- ---------- ----------                                                                                                                                                                   
+lactation            36616      36616                                                                                                                                                                   
+thi_daily             1858       1858                                                                                                                                                                   
+disease_event        31989      31989                                                                                                                                                                   
+ration                 162        162                                                                                                                                                                   
+daily_yield         911704     911704                                                                                                                                                                   
+feed_group (dis          4          4                                                                                                                                                                   
+tinct)                                                                                                                                                                                                  
+                                                                                                                                                                                                        
+cow (distinct u      15738      15738                                                                                                                                                                   
+id)                                                                                                                                                                                                     
+                                                                                                                                                                                                        
+
+7 rows selected.
+
+=== 2. Orphan check (every value must be 0) ===
+
+FK                           ORPHANS                                                                                                                                                                    
+------------------------- ----------                                                                                                                                                                    
+lactation -> cow                   0                                                                                                                                                                    
+disease_event -> cow               0                                                                                                                                                                    
+daily_yield -> cow                 0                                                                                                                                                                    
+daily_yield -> thi_daily           0                                                                                                                                                                    
+ration -> feed_group               0                                                                                                                                                                    
+
+5 rows selected.
+
+=== 3. Constraints: status summary and anything NOT enabled / validated (expect no rows) ===
+
+STATUS   VALIDATED     CONSTRAINTS                                                                                                                                                                      
+-------- ------------- -----------                                                                                                                                                                      
+ENABLED  VALIDATED              44                                                                                                                                                                      
+
+1 row selected.
+
+
+no rows selected
+

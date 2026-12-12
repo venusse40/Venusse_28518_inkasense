@@ -1,0 +1,66 @@
+
+SQL*Loader: Release 21.0.0.0.0 - Production on Fri Dec 11 15:31:37 2026
+Version 21.3.0.0.0
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Control File:   database\dml\loader\stg_formula.ctl
+Data File:      data/staging/formula.csv
+  Bad File:     database\dml\loader\formula.bad
+  Discard File:  none specified
+ 
+ (Allow all discards)
+
+Number to load: ALL
+Number to skip: 1
+Errors allowed: 50
+Continuation:    none specified
+Path used:      Direct
+
+Table STG_FORMULA, loaded from every logical record.
+Insert option in effect for this table: TRUNCATE
+TRAILING NULLCOLS option in effect
+
+   Column Name                  Position   Len  Term Encl Datatype
+------------------------------ ---------- ----- ---- ---- ---------------------
+RATION_ID_TXT                       FIRST   100   ,  O(") CHARACTER            
+GROUP_TXT                            NEXT   100   ,  O(") CHARACTER            
+START_TXT                            NEXT   100   ,  O(") CHARACTER            
+END_TXT                              NEXT   100   ,  O(") CHARACTER            
+PROTEIN_TXT                          NEXT   100   ,  O(") CHARACTER            
+NEL_TXT                              NEXT   100   ,  O(") CHARACTER            
+FORAGE_TXT                           NEXT   100   ,  O(") CHARACTER            
+NDF_TXT                              NEXT   100   ,  O(") CHARACTER            
+FORAGE_NDF_TXT                       NEXT   100   ,  O(") CHARACTER            
+ADF_TXT                              NEXT   100   ,  O(") CHARACTER            
+FAT_TXT                              NEXT   100   ,  O(") CHARACTER            
+UIP_TXT                              NEXT   100   ,  O(") CHARACTER            
+NSC_TXT                              NEXT   100   ,  O(") CHARACTER            
+STARCH_TXT                           NEXT   100   ,  O(") CHARACTER            
+SUGAR_TXT                            NEXT   100   ,  O(") CHARACTER            
+SOLUBLE_FIBER_TXT                    NEXT   100   ,  O(") CHARACTER            
+
+
+Table STG_FORMULA:
+  162 Rows successfully loaded.
+  0 Rows not loaded due to data errors.
+  0 Rows not loaded because all WHEN clauses were failed.
+  0 Rows not loaded because all fields were null.
+
+Bind array size not used in direct path.
+Column array  rows :    5000
+Stream buffer bytes:  256000
+Read   buffer bytes: 1048576
+
+Total logical records skipped:          1
+Total logical records read:           162
+Total logical records rejected:         0
+Total logical records discarded:        0
+Total stream buffers loaded by SQL*Loader main thread:        1
+Total stream buffers loaded by SQL*Loader load thread:        0
+
+Run began on Fri Dec 11 15:31:37 2026
+Run ended on Fri Dec 11 15:31:37 2026
+
+Elapsed time was:     00:00:00.16
+CPU time was:         00:00:00.05

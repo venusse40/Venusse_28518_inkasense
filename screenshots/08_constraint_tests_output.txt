@@ -1,0 +1,104 @@
+SQL> SELECT sys_context('USERENV','CON_NAME') AS pdb, TO_CHAR(SYSDATE,'YYYY-MM-DD HH24:MI:SS') AS run_time FROM dual;
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_TIME                                                                                                                                                                                                
+-------------------                                                                                                                                                                                     
+D_28518_VENUSSE_INKASENSE_DB                                                                                                                                                                            
+2026-12-12 00:51:56                                                                                                                                                                                     
+                                                                                                                                                                                                        
+
+1 row selected.
+
+SQL> 
+SQL> PROMPT === 1. PRIMARY KEY: duplicate cow_id (expect ORA-00001, pk_cow) ===
+=== 1. PRIMARY KEY: duplicate cow_id (expect ORA-00001, pk_cow) ===
+SQL> INSERT INTO cow (cow_id) SELECT MIN(cow_id) FROM cow;
+INSERT INTO cow (cow_id) SELECT MIN(cow_id) FROM cow
+*
+ERROR at line 1:
+ORA-00001: unique constraint (VENUSSE_ADMIN.PK_COW) violated 
+
+
+SQL> 
+SQL> PROMPT === 2. FOREIGN KEY: lactation for a cow that does not exist (expect ORA-02291, fk_lactation_cow) ===
+=== 2. FOREIGN KEY: lactation for a cow that does not exist (expect ORA-02291, fk_lactation_cow) ===
+SQL> INSERT INTO lactation (cow_id, begin_date, parity) VALUES (999999999, DATE '2020-01-01', 1);
+INSERT INTO lactation (cow_id, begin_date, parity) VALUES (999999999, DATE '2020-01-01', 1)
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (VENUSSE_ADMIN.FK_LACTATION_COW) violated - parent key not found 
+
+
+SQL> 
+SQL> PROMPT === 3. NOT NULL: THI value missing (expect ORA-01400, THI_VALUE) ===
+=== 3. NOT NULL: THI value missing (expect ORA-01400, THI_VALUE) ===
+SQL> INSERT INTO thi_daily (thi_date, thi_value) VALUES (DATE '2030-01-01', NULL);
+INSERT INTO thi_daily (thi_date, thi_value) VALUES (DATE '2030-01-01', NULL)
+                                                                       *
+ERROR at line 1:
+ORA-01400: cannot insert NULL into ("VENUSSE_ADMIN"."THI_DAILY"."THI_VALUE") 
+
+
+SQL> 
+SQL> PROMPT === 4. UNIQUE: duplicate feed group name (expect ORA-00001, uq_feed_group_group_name) ===
+=== 4. UNIQUE: duplicate feed group name (expect ORA-00001, uq_feed_group_group_name) ===
+SQL> INSERT INTO feed_group (group_name) SELECT MIN(group_name) FROM feed_group;
+INSERT INTO feed_group (group_name) SELECT MIN(group_name) FROM feed_group
+*
+ERROR at line 1:
+ORA-00001: unique constraint (VENUSSE_ADMIN.UQ_FEED_GROUP_GROUP_NAME) violated 
+
+
+SQL> 
+SQL> PROMPT === 5a. CHECK: milk yield of 500 kg (expect ORA-02290, ck_daily_yield_milk_yield) ===
+=== 5a. CHECK: milk yield of 500 kg (expect ORA-02290, ck_daily_yield_milk_yield) ===
+SQL> UPDATE daily_yield SET milk_yield = 500 WHERE ROWNUM = 1;
+UPDATE daily_yield SET milk_yield = 500 WHERE ROWNUM = 1
+*
+ERROR at line 1:
+ORA-02290: check constraint (VENUSSE_ADMIN.CK_DAILY_YIELD_MILK_YIELD) violated 
+
+
+SQL> 
+SQL> PROMPT === 5b. CHECK: ration ends before it starts (expect ORA-02290, ck_ration_end_date) ===
+=== 5b. CHECK: ration ends before it starts (expect ORA-02290, ck_ration_end_date) ===
+SQL> UPDATE ration SET end_date = start_date - 1 WHERE ration_id = 'a1';
+UPDATE ration SET end_date = start_date - 1 WHERE ration_id = 'a1'
+*
+ERROR at line 1:
+ORA-02290: check constraint (VENUSSE_ADMIN.CK_RATION_END_DATE) violated 
+
+
+SQL> 
+SQL> PROMPT === 6. DEFAULT: created_on is filled automatically ===
+=== 6. DEFAULT: created_on is filled automatically ===
+SQL> INSERT INTO cow (cow_id) VALUES (999999001);
+
+1 row created.
+
+SQL> SELECT cow_id, created_on FROM cow WHERE cow_id = 999999001;
+
+    COW_ID CREATED_O                                                                                                                                                                                    
+---------- ---------                                                                                                                                                                                    
+ 999999001 12-DEC-26                                                                                                                                                                                    
+
+1 row selected.
+
+SQL> ROLLBACK;
+
+Rollback complete.
+
+SQL> 
+SQL> PROMPT === Constraint status summary (all must be ENABLED / VALIDATED) ===
+=== Constraint status summary (all must be ENABLED / VALIDATED) ===
+SQL> SELECT status, validated, COUNT(*) AS constraints FROM user_constraints
+  2  WHERE constraint_type <> 'O' GROUP BY status, validated;
+
+STATUS   VALIDATED     CONSTRAINTS                                                                                                                                                                      
+-------- ------------- -----------                                                                                                                                                                      
+ENABLED  VALIDATED              44                                                                                                                                                                      
+
+1 row selected.
+
+SQL> SPOOL OFF
